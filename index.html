@@ -18,11 +18,31 @@
       color: #1e1b4b;
       overflow-x: hidden;
     }
-    .math-ltr {
-      direction: ltr;
+    .math-ar {
+      direction: rtl;
       unicode-bidi: isolate;
       display: inline-block;
       font-variant-numeric: tabular-nums;
+    }
+    .time-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .frac-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 4px;
+    }
+    .frac-stack .f-num {
+      border-bottom: 2.5px solid currentColor;
+      padding: 0 6px 2px;
+    }
+    .frac-stack .f-den {
+      padding: 2px 6px 0;
     }
     .kahoot-btn {
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
@@ -39,7 +59,6 @@
     .k-gold { background: #d89e00; border-bottom: 6px solid #9e7300; color: #fff; }
     .k-green { background: #26890c; border-bottom: 6px solid #185c06; color: #fff; }
     .k-purple { background: #7c3aed; border-bottom: 5px solid #5b21b6; color: #fff; }
-    .k-slate { background: #475569; border-bottom: 5px solid #334155; color: #fff; }
 
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.92) translateY(10px); }
@@ -64,8 +83,8 @@
       backdrop-filter: blur(10px);
     }
     .compose-slot {
-      min-width: 64px;
-      min-height: 56px;
+      min-width: 68px;
+      min-height: 58px;
       border: 3px dashed #a78bfa;
       background: #f5f3ff;
       transition: all 0.15s ease;
@@ -96,11 +115,11 @@
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <div class="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold" title="مجموع النقاط">
           <span>⭐</span>
-          <span id="hdrPoints" class="math-ltr">0</span>
+          <span id="hdrPoints">٠</span>
         </div>
         <div class="flex items-center gap-1 bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold text-amber-200" title="سلسلة الإجابات الصحيحة">
           <span>🔥</span>
-          <span id="hdrStreak" class="math-ltr">0</span>
+          <span id="hdrStreak">٠</span>
         </div>
         <button id="btnNavHome" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold transition">
           🗺️ المهارات
@@ -137,14 +156,14 @@
               أهلاً ببطلة الرياضيات <span class="text-purple-600">سحاب</span>! ✨
             </h2>
             <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
-              نركز على <strong class="text-purple-800">مهارة واحدة حتى تتقنيها تماماً</strong> بتمارين متنوعة وممتعة تحت ضغط الزمن. كل إجابة صحيحة ترفع مستواك، وكل خطأ نشرحه لك بالصور والفيديو ثم نعيده بمستوى أسهل!
+              نركز على <strong class="text-purple-800">مهارة واحدة حتى تتقنيها تماماً (٣٠ تمريناً صحيحاً)</strong> بتمارين متنوعة تحت ضغط الزمن. كل إجابة صحيحة ترفع مستواك، وكل خطأ نشرحه لك بالصور والفيديو ثم نعيده بمستوى أسهل!
             </p>
 
             <!-- Overall Progress Bar -->
             <div class="pt-1">
               <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-purple-900 mb-1">
                 <span>تقدّم سحاب العام في مهارات الصف الثالث</span>
-                <span id="overallMasteryLabel">0 من 8 مهارات متقنة (0%)</span>
+                <span id="overallMasteryLabel">٠ من ٨ مهارات متقنة (٠٪)</span>
               </div>
               <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden border border-purple-200">
                 <div id="overallMasteryBar" class="h-full bg-gradient-to-l from-emerald-500 via-teal-400 to-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -159,13 +178,13 @@
             <span class="text-xs sm:text-sm font-extrabold text-purple-900">⏱️ مستوى ضغط الزمن:</span>
             <div id="timerModeGroup" class="flex flex-wrap gap-1.5">
               <button type="button" data-timer="45" class="timer-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition">
-                🌱 هادئ (45 ث)
+                🌱 هادئ (٤٥ ث)
               </button>
               <button type="button" data-timer="25" class="timer-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition">
-                ⚡ كاهوت (25 ث)
+                ⚡ كاهوت (٢٥ ث)
               </button>
               <button type="button" data-timer="15" class="timer-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition">
-                🚀 بطلة السرعة (15 ث)
+                🚀 بطلة السرعة (١٥ ث)
               </button>
             </div>
           </div>
@@ -196,11 +215,11 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2">
             <button id="btnExitArena" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-extrabold transition">
-              ← المهارات
+              → المهارات
             </button>
             <div>
               <div class="flex items-center gap-1.5">
-                <span id="arenaSkillIcon" class="text-lg">🔢</span>
+                <span id="arenaSkillIcon" class="text-lg">🏠</span>
                 <h2 id="arenaSkillTitle" class="text-sm sm:text-base font-black text-purple-950">القيمة المنزلية</h2>
               </div>
               <p id="arenaSkillSub" class="text-[11px] text-slate-500 font-bold">تمارين متكيفة حتى الإتقان الكامل</p>
@@ -209,11 +228,11 @@
 
           <div class="flex items-center gap-2 flex-wrap">
             <span id="arenaLevelBadge" class="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-              المستوى 1 • تأسيسي 🌱
+              المستوى ١ • تأسيسي 🌱
             </span>
             <div id="arenaTimerPill" class="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-purple-900 text-white font-black text-sm shadow">
               <span>⏱️</span>
-              <span id="arenaTimerText" class="math-ltr">25</span>
+              <span id="arenaTimerText">٢٥</span>
               <span class="text-xs font-bold">ث</span>
             </div>
           </div>
@@ -223,8 +242,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
           <div>
             <div class="flex justify-between text-[11px] font-extrabold text-purple-900 mb-1">
-              <span id="arenaMasteryLabel">🎯 إتقان المهارة (0 / 30 صحيح)</span>
-              <span id="arenaMasteryPct" class="math-ltr">0%</span>
+              <span id="arenaMasteryLabel">🎯 إتقان المهارة (٠ / ٣٠ صحيح)</span>
+              <span id="arenaMasteryPct">٠٪</span>
             </div>
             <div class="w-full h-2.5 bg-purple-100 rounded-full overflow-hidden">
               <div id="arenaMasteryBar" class="h-full bg-gradient-to-l from-emerald-500 to-purple-600 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -251,7 +270,7 @@
             <span id="qDirectPill" class="px-3 py-1 rounded-full text-xs font-black bg-sky-100 text-sky-800">سؤال مباشر</span>
             <span id="qAdaptiveNote" class="hidden px-3 py-1 rounded-full text-xs font-black"></span>
           </div>
-          <span id="qCounterPill" class="text-xs font-extrabold text-slate-500">تمرين رقم 1</span>
+          <span id="qCounterPill" class="text-xs font-extrabold text-slate-500">تمرين رقم ١</span>
         </div>
 
         <!-- Question Text -->
@@ -264,7 +283,7 @@
         <div id="answerArea"></div>
       </div>
 
-      <!-- Feedback Overlay Panel (Inline below or replacing answer interaction) -->
+      <!-- Feedback Overlay Panel -->
       <div id="feedbackPanel" class="hidden glass-card rounded-3xl p-5 sm:p-6 shadow-2xl border-4 animate-pop"></div>
     </section>
 
@@ -274,7 +293,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h2 class="text-xl sm:text-2xl font-black text-purple-950">📊 تقرير الخطة العلاجية لسحاب</h2>
-            <p class="text-xs sm:text-sm text-slate-600 font-medium">متابعة دقة الإتقان، عدد التمارين المنجزة، وسرعة الحل تحت ضغط الزمن</p>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">متابعة دقة الإتقان (٣٠ تمريناً صحيحاً لكل مهارة)، عدد التمارين، وسرعة الحل تحت ضغط الزمن</p>
           </div>
           <div class="flex items-center gap-2">
             <button id="btnPrintReport" type="button" class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 text-xs sm:text-sm font-extrabold transition">
@@ -290,11 +309,11 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           <div class="rounded-2xl bg-purple-50 border border-purple-200 p-4 text-center">
             <div class="text-xs font-bold text-purple-700">إجمالي التمارين</div>
-            <div id="repTotalSolved" class="text-2xl sm:text-3xl font-black text-purple-950 mt-1 math-ltr">0</div>
+            <div id="repTotalSolved" class="text-2xl sm:text-3xl font-black text-purple-950 mt-1">٠</div>
           </div>
           <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
             <div class="text-xs font-bold text-emerald-700">نسبة الدقة</div>
-            <div id="repAccuracy" class="text-2xl sm:text-3xl font-black text-emerald-900 mt-1 math-ltr">0%</div>
+            <div id="repAccuracy" class="text-2xl sm:text-3xl font-black text-emerald-900 mt-1">٠٪</div>
           </div>
           <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center">
             <div class="text-xs font-bold text-amber-700">متوسط سرعة الحل</div>
@@ -302,7 +321,7 @@
           </div>
           <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 text-center">
             <div class="text-xs font-bold text-sky-700">المهارات المتقنة</div>
-            <div id="repMasteredCount" class="text-2xl sm:text-3xl font-black text-sky-900 mt-1">0 / 8</div>
+            <div id="repMasteredCount" class="text-2xl sm:text-3xl font-black text-sky-900 mt-1">٠ / ٨</div>
           </div>
         </div>
 
@@ -327,7 +346,7 @@
     </section>
   </main>
 
-  <!-- In-Page Confirmation Modal for Reset (No browser confirm()) -->
+  <!-- In-Page Confirmation Modal for Reset -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-pop">
       <h3 class="text-lg font-black text-slate-900">إعادة ضبط تقدم سحاب؟</h3>
@@ -353,6 +372,32 @@
       'use strict';
 
       // ============================================================
+      // 0. ARABIC-INDIC NUMERAL & ARABIC MATH FORMATTERS
+      // ============================================================
+      const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+      function toAr(val) {
+        return String(val)
+          .replace(/[0-9]/g, d => AR_DIGITS[Number(d)])
+          .replace(/\./g, '٫');
+      }
+
+      function fracHtml(num, den) {
+        return `<span class="frac-stack"><span class="f-num">${toAr(num)}</span><span class="f-den">${toAr(den)}</span></span>`;
+      }
+
+      function formatOptionDisplay(optStr) {
+        if (typeof optStr === 'string' && /^\d+\/\d+$/.test(optStr)) {
+          const parts = optStr.split('/');
+          return fracHtml(parts[0], parts[1]);
+        }
+        if (typeof optStr === 'string' && /^\d+:\d{2}$/.test(optStr)) {
+          return `<span class="time-ltr">${toAr(optStr)}</span>`;
+        }
+        return toAr(optStr);
+      }
+
+      // ============================================================
       // 1. VERIFIED SAUDI GRADE 3 MATH CURRICULUM SKILLS & VIDEOS
       // ============================================================
       const SKILLS = [
@@ -365,7 +410,7 @@
           video: {
             id: 'GNlni5Mknvs',
             title: 'القيمة المنزلية ضمن الألوف — الدروس الممتعة',
-            duration: '3:13'
+            duration: '٣:١٣'
           }
         },
         {
@@ -377,7 +422,7 @@
           video: {
             id: 'gunJDZ10b9k',
             title: 'جمع الأعداد المكونة من ثلاثة أرقام — المناهج التعليمية',
-            duration: '1:20'
+            duration: '١:٢٠'
           }
         },
         {
@@ -388,8 +433,8 @@
           color: 'from-rose-600 to-red-700',
           video: {
             id: 'v05O_1EY-L8',
-            title: 'طرح الأعداد المكونة من 3 أرقام مع إعادة التجميع — الدروس الممتعة',
-            duration: '3:49'
+            title: 'طرح الأعداد المكونة من ٣ أرقام مع إعادة التجميع — الدروس الممتعة',
+            duration: '٣:٤٩'
           }
         },
         {
@@ -401,7 +446,7 @@
           video: {
             id: '6NVFLoRe8aA',
             title: 'الشبكات وعملية الضرب — الدروس الممتعة',
-            duration: '3:56'
+            duration: '٣:٥٦'
           }
         },
         {
@@ -412,14 +457,14 @@
           color: 'from-fuchsia-600 to-pink-700',
           video: {
             id: '2F6qBd_DXnE',
-            title: 'الضرب في 6 — الدروس الممتعة',
-            duration: '6:18'
+            title: 'الضرب في ٦ — الدروس الممتعة',
+            duration: '٦:١٨'
           },
           subVideos: {
-            6: { id: '2F6qBd_DXnE', title: 'الضرب في 6 — الدروس الممتعة', duration: '6:18' },
-            7: { id: 'JmbPBcyUAzs', title: 'الضرب في 7 — الدروس الممتعة', duration: '4:06' },
-            8: { id: 'Q1Yz2N92K8A', title: 'الضرب في 8 — الدروس الممتعة', duration: '2:43' },
-            9: { id: 'M7xHL4xgZCQ', title: 'الضرب في 9 — الدروس الممتعة', duration: '4:20' }
+            6: { id: '2F6qBd_DXnE', title: 'الضرب في ٦ — الدروس الممتعة', duration: '٦:١٨' },
+            7: { id: 'JmbPBcyUAzs', title: 'الضرب في ٧ — الدروس الممتعة', duration: '٤:٠٦' },
+            8: { id: 'Q1Yz2N92K8A', title: 'الضرب في ٨ — الدروس الممتعة', duration: '٢:٤٣' },
+            9: { id: 'M7xHL4xgZCQ', title: 'الضرب في ٩ — الدروس الممتعة', duration: '٤:٢٠' }
           }
         },
         {
@@ -431,7 +476,7 @@
           video: {
             id: '-RADN-fQVDo',
             title: 'علاقة القسمة بالضرب — الدروس الممتعة',
-            duration: '2:50'
+            duration: '٢:٥٠'
           }
         },
         {
@@ -443,12 +488,12 @@
           video: {
             id: '6UFI0MsKFzw',
             title: 'المحيط — الدروس الممتعة',
-            duration: '3:36'
+            duration: '٣:٣٦'
           },
           subVideos: {
-            perimeter: { id: '6UFI0MsKFzw', title: 'المحيط — الدروس الممتعة', duration: '3:36' },
-            area: { id: 'ZHOpFzOHiiY', title: 'قياس المساحة — الدروس الممتعة', duration: '3:56' },
-            time: { id: 'JOXf37TbeHU', title: 'الزمن: قراءة الساعة — الدروس الممتعة', duration: '4:07' }
+            perimeter: { id: '6UFI0MsKFzw', title: 'المحيط — الدروس الممتعة', duration: '٣:٣٦' },
+            area: { id: 'ZHOpFzOHiiY', title: 'قياس المساحة — الدروس الممتعة', duration: '٣:٥٦' },
+            time: { id: 'JOXf37TbeHU', title: 'الزمن: قراءة الساعة — الدروس الممتعة', duration: '٤:٠٧' }
           }
         },
         {
@@ -460,14 +505,14 @@
           video: {
             id: 'XoplqdhIQZY',
             title: 'الكسور كأجزاء من الكل — الدروس الممتعة',
-            duration: '2:07'
+            duration: '٢:٠٧'
           }
         }
       ];
 
       const PRAISE_MESSAGES = [
         'مبدعة يا سحاب! إجابة رائعة وسريعة! 🌟',
-        'بطلة الرياضيات سحاب! فخورون بك جداً! 🏆',
+        'بطلة الرياضيات سحاب! فخورون بكِ جداً! 🏆',
         'أحسنتِ يا سحاب! ذكاء وتركيز ممتاز! ✨',
         'يا سلام عليكِ يا سحاب! استمري بهذا التميز! 🚀',
         'رائعة يا سحاب! خطوة جديدة نحو الإتقان الكامل! 👑',
@@ -475,9 +520,9 @@
       ];
 
       const LEVEL_META = {
-        1: { label: 'المستوى 1 • تأسيسي 🌱', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
-        2: { label: 'المستوى 2 • متوسط ⭐', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' },
-        3: { label: 'المستوى 3 • تحدي الإتقان 🏆', badgeClass: 'bg-purple-100 text-purple-800 border-purple-300' }
+        1: { label: 'المستوى ١ • تأسيسي 🌱', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+        2: { label: 'المستوى ٢ • متوسط ⭐', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' },
+        3: { label: 'المستوى ٣ • تحدي الإتقان 🏆', badgeClass: 'bg-purple-100 text-purple-800 border-purple-300' }
       };
 
       // ============================================================
@@ -489,7 +534,7 @@
       function defaultSkillState() {
         return {
           level: 1,
-          mastery: 0, // 0..100
+          mastery: 0,
           level3Correct: 0,
           solved: 0,
           correct: 0,
@@ -552,11 +597,11 @@
       let timeLeft = 25;
       let questionStartTime = 0;
       let isAnswered = false;
-      let lastAdaptiveDir = null; // 'up' | 'down' | null
+      let lastAdaptiveDir = null;
       let composeSelection = [];
 
       // ============================================================
-      // 3. WEB AUDIO API SOUND EFFECTS (No external audio files)
+      // 3. WEB AUDIO API SOUND EFFECTS
       // ============================================================
       let audioCtx = null;
       function getAudioCtx() {
@@ -667,11 +712,10 @@
       }
 
       // ============================================================
-      // 5. VISUAL SVG GENERATORS (Pictures for Stimulus & Remediation)
+      // 5. VISUAL SVG GENERATORS (ALL ARABIC-INDIC NUMERALS)
       // ============================================================
       function svgPlaceValue(num, highlightPlaceIdx) {
-        // highlightPlaceIdx: 0=ones, 1=tens, 2=hundreds, 3=thousands
-        const digits = String(num).padStart(4, '0').split('').reverse(); // [ones, tens, hundreds, thousands]
+        const digits = String(num).padStart(4, '0').split('').reverse();
         const places = [
           { name: 'الألوف', val: digits[3], idx: 3, bg: '#ede9fe', stroke: '#7c3aed' },
           { name: 'المئات', val: digits[2], idx: 2, bg: '#dbeafe', stroke: '#2563eb' },
@@ -682,13 +726,12 @@
         places.forEach((p, i) => {
           const x = 16 + i * 82;
           const isHi = p.idx === highlightPlaceIdx;
-          const mult = Math.pow(10, p.idx);
-          const actualVal = Number(p.val) * mult;
+          const actualVal = Number(p.val) * Math.pow(10, p.idx);
           boxes += `
             <rect x="${x}" y="18" width="74" height="82" rx="12" fill="${isHi ? '#fef08a' : p.bg}" stroke="${isHi ? '#ca8a04' : p.stroke}" stroke-width="${isHi ? 4 : 2}"/>
             <text x="${x + 37}" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#1e1b4b">${p.name}</text>
-            <text x="${x + 37}" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="${isHi ? '#9a3412' : '#1e1b4b'}">${p.val}</text>
-            <text x="${x + 37}" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${actualVal}</text>
+            <text x="${x + 37}" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="${isHi ? '#9a3412' : '#1e1b4b'}">${toAr(p.val)}</text>
+            <text x="${x + 37}" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${toAr(actualVal)}</text>
           `;
         });
         return `<svg viewBox="0 0 356 116" class="w-full max-w-sm h-auto mx-auto" role="img" aria-label="جدول القيمة المنزلية">${boxes}</svg>`;
@@ -698,26 +741,25 @@
         const sum = a + b;
         const aStr = String(a).padStart(3, ' ');
         const bStr = String(b).padStart(3, ' ');
-        const sStr = String(sum).padStart(3, ' ');
-        const c1 = (a % 10) + (b % 10) >= 10 ? '1' : '';
-        const c2 = Math.floor((a % 100) / 10) + Math.floor((b % 100) / 10) + (c1 ? 1 : 0) >= 10 ? '1' : '';
+        const c1 = (a % 10) + (b % 10) >= 10 ? '١' : '';
+        const c2 = Math.floor((a % 100) / 10) + Math.floor((b % 100) / 10) + (c1 ? 1 : 0) >= 10 ? '١' : '';
         return `
           <svg viewBox="0 0 260 150" class="w-full max-w-[260px] h-auto mx-auto" role="img" aria-label="الجمع العمودي مع إعادة التجميع">
             <rect x="8" y="8" width="244" height="134" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
             <text x="175" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">آحاد</text>
             <text x="135" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">عشرات</text>
             <text x="95" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">مئات</text>
-            ${c1 ? `<circle cx="135" cy="44" r="10" fill="#f59e0b"/><text x="135" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+1</text>` : ''}
-            ${c2 ? `<circle cx="95" cy="44" r="10" fill="#f59e0b"/><text x="95" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+1</text>` : ''}
-            <text x="95" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${aStr[0]}</text>
-            <text x="135" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${aStr[1]}</text>
-            <text x="175" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${aStr[2]}</text>
-            <text x="55" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#2563eb">+</text>
-            <text x="95" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${bStr[0]}</text>
-            <text x="135" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${bStr[1]}</text>
-            <text x="175" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${bStr[2]}</text>
-            <line x1="45" y1="110" x2="205" y2="110" stroke="#1e3a8a" stroke-width="3"/>
-            <text x="135" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">${sum}</text>
+            ${c1 ? `<circle cx="135" cy="44" r="10" fill="#f59e0b"/><text x="135" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+${c1}</text>` : ''}
+            ${c2 ? `<circle cx="95" cy="44" r="10" fill="#f59e0b"/><text x="95" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+${c2}</text>` : ''}
+            <text x="95" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${toAr(aStr[0])}</text>
+            <text x="135" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${toAr(aStr[1])}</text>
+            <text x="175" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${toAr(aStr[2])}</text>
+            <text x="215" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#2563eb">+</text>
+            <text x="95" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${toAr(bStr[0])}</text>
+            <text x="135" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${toAr(bStr[1])}</text>
+            <text x="175" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#1e3a8a">${toAr(bStr[2])}</text>
+            <line x1="55" y1="110" x2="225" y2="110" stroke="#1e3a8a" stroke-width="3"/>
+            <text x="135" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">${toAr(sum)}</text>
           </svg>
         `;
       }
@@ -733,16 +775,16 @@
             <text x="175" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">آحاد</text>
             <text x="135" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">عشرات</text>
             <text x="95" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">مئات</text>
-            ${needBorrowOnes ? `<rect x="108" y="34" width="90" height="18" rx="9" fill="#e11d48"/><text x="153" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">إعادة تجميع +10</text>` : ''}
-            <text x="95" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${aStr[0]}</text>
-            <text x="135" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${aStr[1]}</text>
-            <text x="175" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${aStr[2]}</text>
-            <text x="55" y="102" text-anchor="middle" font-size="26" font-weight="900" fill="#e11d48">−</text>
-            <text x="95" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${bStr[0]}</text>
-            <text x="135" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${bStr[1]}</text>
-            <text x="175" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${bStr[2]}</text>
-            <line x1="45" y1="110" x2="205" y2="110" stroke="#881337" stroke-width="3"/>
-            <text x="135" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">${diff}</text>
+            ${needBorrowOnes ? `<rect x="104" y="34" width="96" height="18" rx="9" fill="#e11d48"/><text x="152" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">إعادة تجميع +١٠</text>` : ''}
+            <text x="95" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${toAr(aStr[0])}</text>
+            <text x="135" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${toAr(aStr[1])}</text>
+            <text x="175" y="75" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${toAr(aStr[2])}</text>
+            <text x="215" y="102" text-anchor="middle" font-size="26" font-weight="900" fill="#e11d48">−</text>
+            <text x="95" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${toAr(bStr[0])}</text>
+            <text x="135" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${toAr(bStr[1])}</text>
+            <text x="175" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">${toAr(bStr[2])}</text>
+            <line x1="55" y1="110" x2="225" y2="110" stroke="#881337" stroke-width="3"/>
+            <text x="135" y="135" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">${toAr(diff)}</text>
           </svg>
         `;
       }
@@ -753,7 +795,7 @@
         const cell = 22;
         const padX = 24;
         const padY = 26;
-        const w = Math.max(220, c * cell + padX * 2 + 40);
+        const w = Math.max(230, c * cell + padX * 2 + 40);
         const h = Math.max(90, r * cell + padY + 26);
         const palette = ['#7c3aed', '#2563eb', '#059669', '#d97706', '#e11d48', '#0891b2'];
         let dots = '';
@@ -762,12 +804,12 @@
           for (let j = 0; j < c; j++) {
             dots += `<circle cx="${padX + j * cell + 11}" cy="${padY + i * cell + 11}" r="7.5" fill="${fill}"/>`;
           }
-          dots += `<text x="${padX + c * cell + 22}" y="${padY + i * cell + 15}" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">${(i + 1) * cols}</text>`;
+          dots += `<text x="${padX + c * cell + 22}" y="${padY + i * cell + 15}" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">${toAr((i + 1) * cols)}</text>`;
         }
         return `
           <svg viewBox="0 0 ${w} ${h}" class="w-full max-w-xs h-auto mx-auto" role="img" aria-label="شبكة الضرب">
             <rect x="4" y="4" width="${w - 8}" height="${h - 8}" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
-            <text x="${w / 2}" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#581c87">${rows} صفوف × ${cols} في كل صف = ${rows * cols}</text>
+            <text x="${w / 2}" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#581c87">${toAr(rows)} صفوف × ${toAr(cols)} في كل صف = ${toAr(rows * cols)}</text>
             ${dots}
           </svg>
         `;
@@ -778,29 +820,29 @@
         const gCount = Math.min(groups, 6);
         const boxW = 54;
         const gap = 8;
-        const totalW = gCount * boxW + (gCount - 1) * gap + 24;
+        const totalW = Math.max(260, gCount * boxW + (gCount - 1) * gap + 24);
+        const startX = (totalW - (gCount * boxW + (gCount - 1) * gap)) / 2;
         let content = '';
         for (let g = 0; g < gCount; g++) {
-          const x = 12 + g * (boxW + gap);
+          const x = startX + g * (boxW + gap);
           content += `<rect x="${x}" y="30" width="${boxW}" height="62" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>`;
-          content += `<text x="${x + boxW / 2}" y="52" text-anchor="middle" font-size="18" font-weight="900" fill="#065f46">${perGroup}</text>`;
-          content += `<text x="${x + boxW / 2}" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">مجموعة ${g + 1}</text>`;
+          content += `<text x="${x + boxW / 2}" y="53" text-anchor="middle" font-size="18" font-weight="900" fill="#065f46">${toAr(perGroup)}</text>`;
+          content += `<text x="${x + boxW / 2}" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">مجموعة ${toAr(g + 1)}</text>`;
         }
         return `
           <svg viewBox="0 0 ${totalW} 106" class="w-full max-w-sm h-auto mx-auto" role="img" aria-label="القسمة بالمجموعات المتساوية">
             <rect x="2" y="2" width="${totalW - 4}" height="102" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
-            <text x="${totalW / 2}" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">توزيع ${total} بالتساوي على ${groups} مجموعات = ${perGroup} في كل مجموعة</text>
+            <text x="${totalW / 2}" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">توزيع ${toAr(total)} على ${toAr(groups)} مجموعات = ${toAr(perGroup)} في كل مجموعة</text>
             ${content}
           </svg>
         `;
       }
 
       function svgGridShape(wUnits, hUnits, mode) {
-        // mode: 'perimeter' | 'area'
         const cell = 28;
-        const ox = 44;
+        const ox = 48;
         const oy = 26;
-        const svgW = wUnits * cell + 88;
+        const svgW = wUnits * cell + 96;
         const svgH = hUnits * cell + 58;
         let cells = '';
         for (let r = 0; r < hUnits; r++) {
@@ -816,8 +858,8 @@
             <rect x="4" y="4" width="${svgW - 8}" height="${svgH - 8}" rx="14" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2"/>
             ${cells}
             ${borderHighlight}
-            <text x="${ox + (wUnits * cell) / 2}" y="${oy - 8}" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">${wUnits} سم</text>
-            <text x="${ox - 20}" y="${oy + (hUnits * cell) / 2 + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">${hUnits} سم</text>
+            <text x="${ox + (wUnits * cell) / 2}" y="${oy - 8}" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">${toAr(wUnits)} سم</text>
+            <text x="${ox - 24}" y="${oy + (hUnits * cell) / 2 + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">${toAr(hUnits)} سم</text>
           </svg>
         `;
       }
@@ -835,7 +877,7 @@
           const ang = (n * 30 - 90) * (Math.PI / 180);
           const nx = cx + Math.cos(ang) * 51;
           const ny = cy + Math.sin(ang) * 51 + 4;
-          nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">${n}</text>`;
+          nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">${toAr(n)}</text>`;
         }
         return `
           <svg viewBox="0 0 160 160" class="w-36 h-36 mx-auto" role="img" aria-label="ساعة العقارب">
@@ -849,26 +891,25 @@
       }
 
       function svgFractionBar(num, den) {
-        const w = 280;
+        const w = 290;
         const partW = (w - 24) / den;
         let parts = '';
         for (let i = 0; i < den; i++) {
-          parts += `<rect x="${12 + i * partW}" y="22" width="${partW - 2}" height="46" rx="6" fill="${i < num ? '#f97316' : '#ffedd5'}" stroke="#c2410c" stroke-width="2"/>`;
+          parts += `<rect x="${12 + i * partW}" y="24" width="${partW - 2}" height="46" rx="6" fill="${i < num ? '#f97316' : '#ffedd5'}" stroke="#c2410c" stroke-width="2"/>`;
         }
         return `
           <svg viewBox="0 0 ${w} 86" class="w-full max-w-xs h-auto mx-auto" role="img" aria-label="نموذج الكسر">
             <rect x="2" y="2" width="${w - 4}" height="82" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
             ${parts}
-            <text x="${w / 2}" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">الأجزاء الملونة (البسط) = ${num} من أصل ${den} أجزاء متطابقة (المقام)</text>
+            <text x="${w / 2}" y="17" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">الأجزاء الملونة (البسط) = ${toAr(num)} من أصل ${toAr(den)} أجزاء متطابقة (المقام)</text>
           </svg>
         `;
       }
 
       // ============================================================
-      // 6. ADAPTIVE QUESTION GENERATOR (ALL 8 SKILLS × 3 LEVELS × 4 TYPES)
+      // 6. ADAPTIVE QUESTION GENERATOR (ALL ARABIC NUMERALS & RTL FLOW)
       // ============================================================
       function generateQuestion(skillId, level) {
-        // Rotate question types cleanly across mcq, tf, compose
         const typesPool = level === 1 ? ['mcq', 'tf', 'mcq', 'compose'] : ['mcq', 'compose', 'tf', 'mcq'];
         const qType = typesPool[questionSessionCount % typesPool.length];
         const skill = SKILLS.find(s => s.id === skillId);
@@ -893,24 +934,28 @@
           const t = randInt(1, 8);
           const o = randInt(1, 9);
           const num = th * 1000 + h * 100 + t * 10 + o;
+          // In Arabic Grade 3 textbook, expanded form is written from الآحاد or from الألوف RTL:
           const parts = th > 0
-            ? [String(th * 1000), String(h * 100), String(t * 10), String(o)]
-            : [String(h * 100), String(t * 10), String(o)];
+            ? [String(o), String(t * 10), String(h * 100), String(th * 1000)]
+            : [String(o), String(t * 10), String(h * 100)];
+          const labels = th > 0
+            ? ['الآحاد', 'العشرات', 'المئات', 'الألوف']
+            : ['الآحاد', 'العشرات', 'المئات'];
           const distractor = String(randInt(1, 9) * 10);
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: level < 3,
-            prompt: level === 3
-              ? `سؤال غير مباشر: ركّبي الصيغة التحليلية الصحيحة للعدد <span class="math-ltr font-black text-purple-700">${num}</span> من الأكبر منزلة إلى الأصغر:`
-              : `ركّبي الصيغة التحليلية للعدد <span class="math-ltr font-black text-purple-700">${num}</span> بالترتيب (من أكبر منزلة إلى الآحاد):`,
+            prompt: `ركّبي الصيغة التحليلية للعدد <span class="text-purple-700">${toAr(num)}</span> بدءاً من منزلة الآحاد:`,
             stimulusHtml: '',
             slotsCount: parts.length,
             slotSeparator: ' + ',
+            slotLabels: labels,
             pool: shuffle(parts.concat([distractor])),
             answerArray: parts,
-            answerDisplay: parts.join(' + '),
-            explanation: `نفكك العدد ${num} حسب منازله: ${parts.join(' + ')} = ${num}.`,
+            answerDisplay: parts.map(toAr).join(' + '),
+            explanation: `نفكك العدد ${toAr(num)} حسب منازله من الآحاد: ${parts.map(toAr).join(' + ')} = ${toAr(num)}.`,
             visualSvg: svgPlaceValue(num, th > 0 ? 3 : 2),
             video: skill.video
           };
@@ -927,21 +972,20 @@
             skillId: skill.id,
             type: 'tf',
             isDirect: true,
-            prompt: `هل العبارة صحيحة أم خاطئة؟<br/>تقريب العدد <span class="math-ltr text-purple-700">${base}</span> إلى ${unitName} هو <span class="math-ltr text-purple-700">${shown}</span>`,
+            prompt: `هل العبارة صحيحة أم خاطئة؟<br/>تقريب العدد <span class="text-purple-700">${toAr(base)}</span> إلى ${unitName} هو <span class="text-purple-700">${toAr(shown)}</span>`,
             stimulusHtml: '',
             answer: isTrue ? 'صح' : 'خطأ',
-            explanation: `عند تقريب ${base} إلى ${unitName} ننظر إلى المنزلة التي تسبقها، فيكون الناتج الصحيح هو ${exactRounded}.`,
+            explanation: `عند تقريب العدد ${toAr(base)} إلى ${unitName} ننظر إلى المنزلة التي تسبقه، فيكون الناتج الصحيح هو ${toAr(exactRounded)}.`,
             visualSvg: svgPlaceValue(base, roundTo === 10 ? 1 : 2),
             video: skill.video
           };
         }
 
-        // MCQ
         if (level === 3) {
           const step = pick([5, 10, 25, 100]);
           const start = randInt(2, 6) * step;
           const missing = start + step * 3;
-          const seq = `${start} ، ${start + step} ، ${start + step * 2} ، ؟ ، ${start + step * 4}`;
+          const seq = `${toAr(start)} ، ${toAr(start + step)} ، ${toAr(start + step * 2)} ، ؟ ، ${toAr(start + step * 4)}`;
           return {
             skillId: skill.id,
             type: 'mcq',
@@ -950,7 +994,7 @@
             stimulusHtml: '',
             options: uniqueDistractors(missing, [missing + step, missing - step, missing + 5, missing + 10], 4),
             answer: String(missing),
-            explanation: `نلاحظ أن كل عدد يزيد بمقدار ${step} عن العدد السابق، إذن ${start + step * 2} + ${step} = ${missing}.`,
+            explanation: `نلاحظ أن كل عدد يزيد بمقدار ${toAr(step)} عن العدد السابق، إذن ${toAr(start + step * 2)} + ${toAr(step)} = ${toAr(missing)}.`,
             visualSvg: svgPlaceValue(missing, 1),
             video: skill.video
           };
@@ -969,11 +1013,11 @@
           skillId: skill.id,
           type: 'mcq',
           isDirect: true,
-          prompt: `ما القيمة المنزلية للرقم <span class="text-rose-600 font-black">${digit}</span> في منزلة ${placeNames[targetIdx]} داخل العدد <span class="math-ltr text-purple-700">${num}</span>؟`,
+          prompt: `ما القيمة المنزلية للرقم <span class="text-rose-600 font-black">${toAr(digit)}</span> في منزلة ${placeNames[targetIdx]} داخل العدد <span class="text-purple-700">${toAr(num)}</span>؟`,
           stimulusHtml: '',
           options: uniqueDistractors(ans, [digit, digit * 10, digit * 100, digit * 1000], 4),
           answer: String(ans),
-          explanation: `الرقم ${digit} يقع في منزلة ${placeNames[targetIdx]}، لذلك قيمته المنزلية تساوي ${ans}.`,
+          explanation: `الرقم ${toAr(digit)} يقع في منزلة ${placeNames[targetIdx]}، لذلك قيمته المنزلية تساوي ${toAr(ans)}.`,
           visualSvg: svgPlaceValue(num, targetIdx),
           video: skill.video
         };
@@ -994,22 +1038,25 @@
         const sum = a + b;
 
         if (qType === 'compose') {
-          const digits = String(sum).split('');
-          const extra = String((Number(digits[digits.length - 1]) + 3) % 10);
+          const digitsRev = String(sum).split('').reverse(); // [ones, tens, hundreds]
+          const labels = digitsRev.length === 3 ? ['الآحاد', 'العشرات', 'المئات'] : ['الآحاد', 'العشرات'];
+          const extra = String((Number(digitsRev[0]) + 3) % 10);
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: level < 3,
             prompt: level === 3
-              ? `مسألة لفظية: جمعت سحاب <span class="math-ltr">${a}</span> نجمة في الأسبوع الأول و <span class="math-ltr">${b}</span> نجمة في الأسبوع الثاني. ركّبي أرقام المجموع الكلي من اليسار لليمين:`
-              : `ركّبي أرقام ناتج الجمع <span class="math-ltr text-purple-700">${a} + ${b}</span> (من أكبر منزلة إلى الآحاد):`,
+              ? `مسألة لفظية: جمعت سحاب ${toAr(a)} نجمة في الأسبوع الأول و ${toAr(b)} نجمة في الأسبوع الثاني. ركّبي أرقام المجموع بدءاً من الآحاد:`
+              : `ركّبي أرقام ناتج الجمع <span class="math-ar text-purple-700">${toAr(a)} + ${toAr(b)}</span> بدءاً من منزلة الآحاد:`,
             stimulusHtml: '',
-            slotsCount: digits.length,
+            slotsCount: digitsRev.length,
             slotSeparator: '',
-            pool: shuffle(digits.concat([extra])),
-            answerArray: digits,
-            answerDisplay: String(sum),
-            explanation: `نجمع الآحاد ثم العشرات ثم المئات مع إعادة التجميع عند الحاجة: ${a} + ${b} = ${sum}.`,
+            slotLabels: labels,
+            pool: shuffle(digitsRev.concat([extra])),
+            answerArray: digitsRev,
+            answerDisplay: toAr(sum),
+            explanation: `نجمع الآحاد ثم العشرات ثم المئات مع إعادة التجميع عند الحاجة: ${toAr(a)} + ${toAr(b)} = ${toAr(sum)}.`,
             visualSvg: svgVerticalAdd(a, b),
             video: skill.video
           };
@@ -1022,10 +1069,10 @@
             skillId: skill.id,
             type: 'tf',
             isDirect: true,
-            prompt: `هل ناتج الجمع التالي صحيح؟<br/><span class="math-ltr text-purple-700 text-3xl">${a} + ${b} = ${shown}</span>`,
+            prompt: `هل جملة الجمع التالية صحيحة؟<br/><span class="math-ar text-purple-700 text-3xl">${toAr(a)} + ${toAr(b)} = ${toAr(shown)}</span>`,
             stimulusHtml: '',
             answer: isTrue ? 'صح' : 'خطأ',
-            explanation: `الناتج الصحيح للجمع ${a} + ${b} هو ${sum}.`,
+            explanation: `الناتج الصحيح للجمع ${toAr(a)} + ${toAr(b)} هو ${toAr(sum)}.`,
             visualSvg: svgVerticalAdd(a, b),
             video: skill.video
           };
@@ -1037,12 +1084,12 @@
           type: 'mcq',
           isDirect: !isWord,
           prompt: isWord
-            ? `في مكتبة المدرسة <span class="math-ltr">${a}</span> قصة عربية و <span class="math-ltr">${b}</span> قصة علمية. كم عدد القصص في المكتبة معاً؟`
-            : `أوجدي ناتج الجمع:<br/><span class="math-ltr text-purple-700 text-3xl">${a} + ${b} = ؟</span>`,
+            ? `في مكتبة المدرسة ${toAr(a)} قصة عربية و ${toAr(b)} قصة علمية. كم عدد القصص في المكتبة معاً؟`
+            : `أوجدي ناتج الجمع:<br/><span class="math-ar text-purple-700 text-3xl">${toAr(a)} + ${toAr(b)} = ؟</span>`,
           stimulusHtml: '',
           options: uniqueDistractors(sum, [sum + 10, sum - 10, sum + 1, sum - 1, sum + 100], 4),
           answer: String(sum),
-          explanation: `نرتب المنازل عمودياً ونجمع من الآحاد لليسار: ${a} + ${b} = ${sum}.`,
+          explanation: `نرتب المنازل عمودياً ونجمع من الآحاد لليسار: ${toAr(a)} + ${toAr(b)} = ${toAr(sum)}.`,
           visualSvg: svgVerticalAdd(a, b),
           video: skill.video
         };
@@ -1058,27 +1105,29 @@
           a = randInt(252, 684);
           b = randInt(126, 239);
         } else {
-          // Subtraction across zeros!
           a = pick([300, 400, 500, 600, 700, 504, 602]);
           b = randInt(126, a - 85);
         }
         const diff = a - b;
 
         if (qType === 'compose') {
-          const digits = String(diff).split('');
-          const extra = String((Number(digits[0]) + 2) % 10);
+          const digitsRev = String(diff).split('').reverse();
+          const labels = digitsRev.length === 3 ? ['الآحاد', 'العشرات', 'المئات'] : ['الآحاد', 'العشرات'];
+          const extra = String((Number(digitsRev[0]) + 2) % 10);
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: level < 3,
-            prompt: `ركّبي أرقام ناتج الطرح <span class="math-ltr text-rose-700">${a} − ${b}</span> (من اليسار إلى اليمين):`,
+            prompt: `ركّبي أرقام ناتج الطرح <span class="math-ar text-rose-700">${toAr(a)} − ${toAr(b)}</span> بدءاً من منزلة الآحاد:`,
             stimulusHtml: '',
-            slotsCount: digits.length,
+            slotsCount: digitsRev.length,
             slotSeparator: '',
-            pool: shuffle(digits.concat([extra])),
-            answerArray: digits,
-            answerDisplay: String(diff),
-            explanation: `نطرح من الآحاد مع إعادة التجميع إذا كان الرقم العلوي أصغر: ${a} − ${b} = ${diff}.`,
+            slotLabels: labels,
+            pool: shuffle(digitsRev.concat([extra])),
+            answerArray: digitsRev,
+            answerDisplay: toAr(diff),
+            explanation: `نطرح من الآحاد مع إعادة التجميع إذا كان الرقم العلوي أصغر: ${toAr(a)} − ${toAr(b)} = ${toAr(diff)}.`,
             visualSvg: svgVerticalSub(a, b),
             video: skill.video
           };
@@ -1091,10 +1140,10 @@
             skillId: skill.id,
             type: 'tf',
             isDirect: true,
-            prompt: `هل جملة الطرح التالية صحيحة؟<br/><span class="math-ltr text-rose-700 text-3xl">${a} − ${b} = ${shown}</span>`,
+            prompt: `هل جملة الطرح التالية صحيحة؟<br/><span class="math-ar text-rose-700 text-3xl">${toAr(a)} − ${toAr(b)} = ${toAr(shown)}</span>`,
             stimulusHtml: '',
             answer: isTrue ? 'صح' : 'خطأ',
-            explanation: `عند طرح ${b} من ${a} نحصل على ${diff} (وللتحقق: ${diff} + ${b} = ${a}).`,
+            explanation: `عند طرح ${toAr(b)} من ${toAr(a)} نحصل على ${toAr(diff)} (وللتحقق: ${toAr(diff)} + ${toAr(b)} = ${toAr(a)}).`,
             visualSvg: svgVerticalSub(a, b),
             video: skill.video
           };
@@ -1106,12 +1155,12 @@
           type: 'mcq',
           isDirect: !isWord,
           prompt: isWord
-            ? `مع سحاب <span class="math-ltr">${a}</span> ريالاً، اشترت هدية لأختها بمبلغ <span class="math-ltr">${b}</span> ريالاً. كم ريالاً بقي مع سحاب؟`
-            : `أوجدي ناتج الطرح:<br/><span class="math-ltr text-rose-700 text-3xl">${a} − ${b} = ؟</span>`,
+            ? `مع سحاب ${toAr(a)} ريالاً، اشترت هدية لأختها بمبلغ ${toAr(b)} ريالاً. كم ريالاً بقي مع سحاب؟`
+            : `أوجدي ناتج الطرح:<br/><span class="math-ar text-rose-700 text-3xl">${toAr(a)} − ${toAr(b)} = ؟</span>`,
           stimulusHtml: '',
           options: uniqueDistractors(diff, [diff + 10, diff - 10, diff + 100, diff + 1, diff - 2], 4),
           answer: String(diff),
-          explanation: `نستخدم إعادة التجميع (الاستلاف) عند الحاجة، فنحصل على ${a} − ${b} = ${diff}.`,
+          explanation: `نستخدم إعادة التجميع (الاستلاف) عند الحاجة، فنحصل على ${toAr(a)} − ${toAr(b)} = ${toAr(diff)}.`,
           visualSvg: svgVerticalSub(a, b),
           video: skill.video
         };
@@ -1131,16 +1180,17 @@
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: true,
             prompt: `انظري للشبكة، ثم ركّبي جملة الضرب (عدد الصفوف × العدد في كل صف = الناتج):`,
             stimulusHtml: svgMultArray(r, c),
             slotsCount: 3,
-            slotSeparator: '  |  ',
-            slotLabels: ['الصفوف', 'في كل صف', 'الناتج'],
+            slotSeparators: ['×', '='],
+            slotLabels: ['عدد الصفوف', 'في كل صف', 'الناتج'],
             pool: shuffle([String(r), String(c), String(p), String(p + r)]),
             answerArray: answerArr,
-            answerDisplay: `${r} × ${c} = ${p}`,
-            explanation: `يوجد ${r} صفوف وفي كل صف ${c}، إذن جملة الضرب هي ${r} × ${c} = ${p}.`,
+            answerDisplay: `${toAr(r)} × ${toAr(c)} = ${toAr(p)}`,
+            explanation: `يوجد ${toAr(r)} صفوف وفي كل صف ${toAr(c)}، إذن جملة الضرب هي ${toAr(r)} × ${toAr(c)} = ${toAr(p)}.`,
             visualSvg: svgMultArray(r, c),
             video: skill.video
           };
@@ -1153,12 +1203,12 @@
             skillId: skill.id,
             type: 'tf',
             isDirect: true,
-            prompt: `صح أم خطأ؟<br/><span class="math-ltr text-amber-700 text-3xl">${a} × ${b} = ${shown}</span>`,
+            prompt: `صح أم خطأ؟<br/><span class="math-ar text-amber-700 text-3xl">${toAr(a)} × ${toAr(b)} = ${toAr(shown)}</span>`,
             stimulusHtml: '',
             answer: isTrue ? 'صح' : 'خطأ',
             explanation: a === 0
-              ? `أي عدد نضربه في صفر يكون الناتج دائماً صفر (${a} × ${b} = 0).`
-              : `الضرب هو جمع متكرر: ${a} × ${b} = ${prod}.`,
+              ? `أي عدد نضربه في صفر يكون الناتج دائماً صفراً (${toAr(a)} × ${toAr(b)} = ٠).`
+              : `الضرب هو جمع متكرر: ${toAr(a)} × ${toAr(b)} = ${toAr(prod)}.`,
             visualSvg: a > 0 ? svgMultArray(a, b) : '',
             video: skill.video
           };
@@ -1170,12 +1220,12 @@
           type: 'mcq',
           isDirect: !isWord,
           prompt: isWord
-            ? `في حديقة سحاب <span class="math-ltr">${a}</span> أحواض ورد، في كل حوض <span class="math-ltr">${b}</span> وردات. كم وردة في الحديقة؟`
-            : `ما ناتج الضرب:<br/><span class="math-ltr text-amber-700 text-3xl">${a} × ${b} = ؟</span>`,
+            ? `في حديقة سحاب ${toAr(a)} أحواض ورد، في كل حوض ${toAr(b)} وردات. كم وردة في الحديقة؟`
+            : `ما ناتج الضرب:<br/><span class="math-ar text-amber-700 text-3xl">${toAr(a)} × ${toAr(b)} = ؟</span>`,
           stimulusHtml: level === 1 && a > 0 ? svgMultArray(a, b) : '',
           options: uniqueDistractors(prod, [prod + a, Math.max(0, prod - a), prod + b, a + b, prod + 2], 4),
           answer: String(prod),
-          explanation: `نكرر جمع العدد ${b} بمقدار ${a} مرات فيكون الناتج ${a} × ${b} = ${prod}.`,
+          explanation: `نكرر جمع العدد ${toAr(b)} بمقدار ${toAr(a)} مرات فيكون الناتج ${toAr(a)} × ${toAr(b)} = ${toAr(prod)}.`,
           visualSvg: a > 0 ? svgMultArray(a, b) : '',
           video: skill.video
         };
@@ -1192,16 +1242,17 @@
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: false,
-            prompt: `ركّبي جملة الضرب الصحيحة لـ <span class="text-fuchsia-700">${table} مجموعات في كل مجموعة ${other}</span>:`,
+            prompt: `ركّبي جملة الضرب الصحيحة لـ <span class="text-fuchsia-700">${toAr(table)} مجموعات في كل مجموعة ${toAr(other)}</span>:`,
             stimulusHtml: '',
             slotsCount: 3,
-            slotSeparator: '  |  ',
+            slotSeparators: ['×', '='],
             slotLabels: ['المجموعات', 'في كل مجموعة', 'الناتج'],
             pool: shuffle([String(table), String(other), String(prod), String(prod + table)]),
             answerArray: answerArr,
-            answerDisplay: `${table} × ${other} = ${prod}`,
-            explanation: `${table} مجموعات في كل منها ${other} تعني ${table} × ${other} = ${prod}.`,
+            answerDisplay: `${toAr(table)} × ${toAr(other)} = ${toAr(prod)}`,
+            explanation: `${toAr(table)} مجموعات في كل منها ${toAr(other)} تعني ${toAr(table)} × ${toAr(other)} = ${toAr(prod)}.`,
             visualSvg: svgMultArray(table, other),
             video: vid
           };
@@ -1214,10 +1265,10 @@
             skillId: skill.id,
             type: 'tf',
             isDirect: true,
-            prompt: `هل هذه الحقيقة من جدول الضرب صحيحة؟<br/><span class="math-ltr text-fuchsia-700 text-3xl">${table} × ${other} = ${shown}</span>`,
+            prompt: `هل هذه الحقيقة من جدول الضرب صحيحة؟<br/><span class="math-ar text-fuchsia-700 text-3xl">${toAr(table)} × ${toAr(other)} = ${toAr(shown)}</span>`,
             stimulusHtml: '',
             answer: isTrue ? 'صح' : 'خطأ',
-            explanation: `الناتج الصحيح هو ${table} × ${other} = ${prod}.`,
+            explanation: `الناتج الصحيح هو ${toAr(table)} × ${toAr(other)} = ${toAr(prod)}.`,
             visualSvg: svgMultArray(table, other),
             video: vid
           };
@@ -1229,14 +1280,14 @@
           type: 'mcq',
           isDirect: !isIndirect,
           prompt: isIndirect
-            ? `سؤال غير مباشر (العدد المفقود): ما العدد الذي نضعه في الفراغ؟<br/><span class="math-ltr text-fuchsia-700 text-3xl">${table} × ؟ = ${prod}</span>`
-            : `أوجدي ناتج الضرب:<br/><span class="math-ltr text-fuchsia-700 text-3xl">${table} × ${other} = ؟</span>`,
+            ? `سؤال غير مباشر (العدد المفقود): ما العدد الذي نضعه في الفراغ؟<br/><span class="math-ar text-fuchsia-700 text-3xl">${toAr(table)} × ؟ = ${toAr(prod)}</span>`
+            : `أوجدي ناتج الضرب:<br/><span class="math-ar text-fuchsia-700 text-3xl">${toAr(table)} × ${toAr(other)} = ؟</span>`,
           stimulusHtml: '',
           options: isIndirect
             ? uniqueDistractors(other, [other + 1, Math.max(1, other - 1), other + 2, table], 4)
             : uniqueDistractors(prod, [prod + table, prod - table, prod + 2, prod - 2], 4),
           answer: isIndirect ? String(other) : String(prod),
-          explanation: `من جدول الضرب في ${table}: نجد أن ${table} × ${other} = ${prod}.`,
+          explanation: `من جدول الضرب في ${toAr(table)}: نجد أن ${toAr(table)} × ${toAr(other)} = ${toAr(prod)}.`,
           visualSvg: svgMultArray(table, other),
           video: vid
         };
@@ -1252,16 +1303,17 @@
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: true,
-            prompt: `ركّبي جملة القسمة الصحيحة (المقسوم ÷ المقسوم عليه = ناتج القسمة) لـ <span class="text-emerald-700">توزيع ${dividend} على ${divisor} مجموعات</span>:`,
+            prompt: `ركّبي جملة القسمة الصحيحة لـ <span class="text-emerald-700">توزيع ${toAr(dividend)} على ${toAr(divisor)} مجموعات</span>:`,
             stimulusHtml: '',
             slotsCount: 3,
-            slotSeparator: '  |  ',
-            slotLabels: ['المقسوم', '÷ المقسوم عليه', '= الناتج'],
+            slotSeparators: ['÷', '='],
+            slotLabels: ['المقسوم', 'المقسوم عليه', 'الناتج'],
             pool: shuffle([String(dividend), String(divisor), String(quotient), String(quotient + 2)]),
             answerArray: ansArr,
-            answerDisplay: `${dividend} ÷ ${divisor} = ${quotient}`,
-            explanation: `لأن ${divisor} × ${quotient} = ${dividend}، فإن ${dividend} ÷ ${divisor} = ${quotient}.`,
+            answerDisplay: `${toAr(dividend)} ÷ ${toAr(divisor)} = ${toAr(quotient)}`,
+            explanation: `لأن ${toAr(divisor)} × ${toAr(quotient)} = ${toAr(dividend)}، فإن ${toAr(dividend)} ÷ ${toAr(divisor)} = ${toAr(quotient)}.`,
             visualSvg: svgDivisionGroups(dividend, divisor),
             video: skill.video
           };
@@ -1274,10 +1326,10 @@
             skillId: skill.id,
             type: 'tf',
             isDirect: true,
-            prompt: `صح أم خطأ؟<br/><span class="math-ltr text-emerald-700 text-3xl">${dividend} ÷ ${divisor} = ${shown}</span>`,
+            prompt: `صح أم خطأ؟<br/><span class="math-ar text-emerald-700 text-3xl">${toAr(dividend)} ÷ ${toAr(divisor)} = ${toAr(shown)}</span>`,
             stimulusHtml: '',
             answer: isTrue ? 'صح' : 'خطأ',
-            explanation: `نستخدم علاقة القسمة بالضرب: ما العدد الذي نضربه في ${divisor} لنحصل على ${dividend}؟ إنه ${quotient}.`,
+            explanation: `نستخدم علاقة القسمة بالضرب: ما العدد الذي نضربه في ${toAr(divisor)} لنحصل على ${toAr(dividend)}؟ إنه ${toAr(quotient)}.`,
             visualSvg: svgDivisionGroups(dividend, divisor),
             video: skill.video
           };
@@ -1289,12 +1341,12 @@
           type: 'mcq',
           isDirect: !isWord,
           prompt: isWord
-            ? `وزّعت المعلمة <span class="math-ltr">${dividend}</span> قلماً بالتساوي على <span class="math-ltr">${divisor}</span> طالبات متفوقات. كم قلماً أخذت كل طالبة؟`
-            : `أوجدي ناتج القسمة:<br/><span class="math-ltr text-emerald-700 text-3xl">${dividend} ÷ ${divisor} = ؟</span>`,
+            ? `وزّعت المعلمة ${toAr(dividend)} قلماً بالتساوي على ${toAr(divisor)} طالبات متفوقات. كم قلماً أخذت كل طالبة؟`
+            : `أوجدي ناتج القسمة:<br/><span class="math-ar text-emerald-700 text-3xl">${toAr(dividend)} ÷ ${toAr(divisor)} = ؟</span>`,
           stimulusHtml: '',
           options: uniqueDistractors(quotient, [quotient + 1, Math.max(1, quotient - 1), quotient + 2, divisor], 4),
           answer: String(quotient),
-          explanation: `بما أن ${divisor} × ${quotient} = ${dividend}، فإن ${dividend} ÷ ${divisor} = ${quotient}.`,
+          explanation: `بما أن ${toAr(divisor)} × ${toAr(quotient)} = ${toAr(dividend)}، فإن ${toAr(dividend)} ÷ ${toAr(divisor)} = ${toAr(quotient)}.`,
           visualSvg: svgDivisionGroups(dividend, divisor),
           video: skill.video
         };
@@ -1316,10 +1368,10 @@
               skillId: skill.id,
               type: 'tf',
               isDirect: true,
-              prompt: `هل الوقت الذي تشير إليه الساعة هو <span class="math-ltr text-sky-700">${shown}</span>؟`,
+              prompt: `هل الوقت الذي تشير إليه الساعة هو <span class="time-ltr text-sky-700">${toAr(shown)}</span>؟`,
               stimulusHtml: svgClock(hr, min),
               answer: isTrue ? 'صح' : 'خطأ',
-              explanation: `العقرب القصير (الأحمر) يشير للساعة ${hr}، والعقرب الطويل (الأزرق) يشير للدقيقة ${String(min).padStart(2, '0')}، إذن الوقت ${formatted}.`,
+              explanation: `العقرب القصير (الأحمر) يشير للساعة ${toAr(hr)}، والعقرب الطويل (الأزرق) يشير للدقيقة ${toAr(String(min).padStart(2, '0'))}، إذن الوقت ${toAr(formatted)}.`,
               visualSvg: svgClock(hr, min),
               video: vid
             };
@@ -1335,13 +1387,12 @@
             stimulusHtml: svgClock(hr, min),
             options: shuffle([formatted, wrong1, wrong2, wrong3]),
             answer: formatted,
-            explanation: `نقرأ عقرب الساعات القصير (${hr}) ثم نعد الدقائق بالقفز خمسات للعقرب الطويل (${String(min).padStart(2, '0')}) فيصبح الوقت ${formatted}.`,
+            explanation: `نقرأ عقرب الساعات القصير (${toAr(hr)}) ثم نعد الدقائق بالقفز خمسات للعقرب الطويل (${toAr(String(min).padStart(2, '0'))}) فيصبح الوقت ${toAr(formatted)}.`,
             visualSvg: svgClock(hr, min),
             video: vid
           };
         }
 
-        // Perimeter or Area
         const w = randInt(2, level === 1 ? 4 : 6);
         const h = randInt(2, level === 1 ? 4 : 5);
         const perim = 2 * (w + h);
@@ -1354,15 +1405,17 @@
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: true,
             prompt: `لإيجاد <strong>محيط</strong> المستطيل، ركّبي أطوال الأضلاع الأربعة (الطول + العرض + الطول + العرض):`,
             stimulusHtml: svgGridShape(w, h, 'perimeter'),
             slotsCount: 4,
             slotSeparator: ' + ',
+            slotLabels: ['الطول', 'العرض', 'الطول', 'العرض'],
             pool: shuffle([String(w), String(h), String(w), String(h), String(area)]),
             answerArray: ansArr,
-            answerDisplay: `${w} + ${h} + ${w} + ${h} = ${perim} سم`,
-            explanation: `المحيط هو مجموع أطوال جميع الأضلاع الخارجية: ${w} + ${h} + ${w} + ${h} = ${perim} سم.`,
+            answerDisplay: `${toAr(w)} + ${toAr(h)} + ${toAr(w)} + ${toAr(h)} = ${toAr(perim)} سم`,
+            explanation: `المحيط هو مجموع أطوال جميع الأضلاع الخارجية: ${toAr(w)} + ${toAr(h)} + ${toAr(w)} + ${toAr(h)} = ${toAr(perim)} سم.`,
             visualSvg: svgGridShape(w, h, 'perimeter'),
             video: vid
           };
@@ -1376,13 +1429,13 @@
             type: 'tf',
             isDirect: true,
             prompt: isPerim
-              ? `هل <strong>محيط</strong> الشكل المجاور يساوي <span class="math-ltr text-sky-700">${shown}</span> سم؟`
-              : `هل <strong>مساحة</strong> الشكل المجاور تساوي <span class="math-ltr text-sky-700">${shown}</span> وحدة مربعة؟`,
+              ? `هل <strong>محيط</strong> الشكل المجاور يساوي <span class="text-sky-700">${toAr(shown)}</span> سم؟`
+              : `هل <strong>مساحة</strong> الشكل المجاور تساوي <span class="text-sky-700">${toAr(shown)}</span> وحدة مربعة؟`,
             stimulusHtml: svgGridShape(w, h, subtopic),
             answer: isTrue ? 'صح' : 'خطأ',
             explanation: isPerim
-              ? `المحيط = مجموع الأضلاع الأربعة = ${w} + ${h} + ${w} + ${h} = ${perim} سم.`
-              : `المساحة = عدد المربعات داخل الشكل = ${w} × ${h} = ${area} وحدة مربعة.`,
+              ? `المحيط = مجموع الأضلاع الأربعة = ${toAr(w)} + ${toAr(h)} + ${toAr(w)} + ${toAr(h)} = ${toAr(perim)} سم.`
+              : `المساحة = عدد المربعات داخل الشكل = ${toAr(w)} × ${toAr(h)} = ${toAr(area)} وحدة مربعة.`,
             visualSvg: svgGridShape(w, h, subtopic),
             video: vid
           };
@@ -1394,17 +1447,17 @@
           isDirect: level < 3,
           prompt: isPerim
             ? (level === 3
-                ? `تريد سحاب تزيين إطار لوحة مستطيلة طولها ${w} سم وعرضها ${h} سم بشريط ملون. كم طول الشريط (المحيط)؟`
+                ? `تريد سحاب تزيين إطار لوحة مستطيلة طولها ${toAr(w)} سم وعرضها ${toAr(h)} سم بشريط ملون. كم طول الشريط (المحيط)؟`
                 : `ما <strong>محيط</strong> المستطيل الموضح بالصورة؟`)
             : (level === 3
-                ? `كم بلاطة مربعة نحتاج لتغطية أرضية طولها ${w} وحدات وعرضها ${h} وحدات (المساحة)؟`
+                ? `كم بلاطة مربعة نحتاج لتغطية أرضية طولها ${toAr(w)} وحدات وعرضها ${toAr(h)} وحدات (المساحة)؟`
                 : `ما <strong>مساحة</strong> الشكل بالوحدات المربعة؟`),
           stimulusHtml: svgGridShape(w, h, subtopic),
           options: uniqueDistractors(ans, [w + h, perim, area, ans + 2, Math.max(1, ans - 2)], 4),
           answer: String(ans),
           explanation: isPerim
-            ? `المحيط هو الإطار الخارجي: ${w} + ${h} + ${w} + ${h} = ${perim} سم.`
-            : `المساحة هي عدد الوحدات المربعة في الداخل: ${w} × ${h} = ${area} وحدة مربعة.`,
+            ? `المحيط هو الإطار الخارجي: ${toAr(w)} + ${toAr(h)} + ${toAr(w)} + ${toAr(h)} = ${toAr(perim)} سم.`
+            : `المساحة هي عدد الوحدات المربعة في الداخل: ${toAr(w)} × ${toAr(h)} = ${toAr(area)} وحدة مربعة.`,
           visualSvg: svgGridShape(w, h, subtopic),
           video: vid
         };
@@ -1420,16 +1473,17 @@
           return {
             skillId: skill.id,
             type: 'compose',
+            composeDir: 'rtl',
             isDirect: true,
             prompt: `انظري للنموذج الملون، ثم ركّبي الكسر باختيار <strong>البسط (الملون)</strong> أولاً ثم <strong>المقام (الكل)</strong>:`,
             stimulusHtml: svgFractionBar(num, den),
             slotsCount: 2,
-            slotSeparator: ' / ',
+            slotSeparator: ' من أصل ',
             slotLabels: ['البسط (الملون)', 'المقام (الكل)'],
             pool: shuffle([String(num), String(den), String(den - num === num ? den + 1 : den - num), String(den + 2)]),
             answerArray: ansArr,
-            answerDisplay: fracStr,
-            explanation: `البسط يمثل الأجزاء الملونة (${num}) والمقام يمثل جميع الأجزاء المتطابقة (${den})، إذن الكسر هو ${fracStr}.`,
+            answerDisplay: fracHtml(num, den),
+            explanation: `البسط يمثل الأجزاء الملونة (${toAr(num)}) والمقام يمثل جميع الأجزاء المتطابقة (${toAr(den)}).`,
             visualSvg: svgFractionBar(num, den),
             video: skill.video
           };
@@ -1437,38 +1491,37 @@
 
         if (qType === 'tf') {
           const isTrue = Math.random() > 0.5;
-          const shown = isTrue ? fracStr : `${den - num === num ? num + 1 : den - num}/${den}`;
+          const shownNum = isTrue ? num : (den - num === num ? num + 1 : den - num);
           return {
             skillId: skill.id,
             type: 'tf',
             isDirect: true,
-            prompt: `هل الكسر الذي يمثل الجزء الملون في الصورة هو <span class="math-ltr text-orange-600">${shown}</span>؟`,
+            prompt: `هل الكسر الذي يمثل الجزء الملون في الصورة هو <span class="text-orange-600">${fracHtml(shownNum, den)}</span>؟`,
             stimulusHtml: svgFractionBar(num, den),
             answer: isTrue ? 'صح' : 'خطأ',
-            explanation: `عدد الأجزاء الملونة ${num} من أصل ${den} أجزاء متطابقة، إذن الكسر الصحيح هو ${fracStr}.`,
+            explanation: `عدد الأجزاء الملونة ${toAr(num)} من أصل ${toAr(den)} أجزاء متطابقة، إذن الكسر الصحيح هو ${toAr(num)} على ${toAr(den)}.`,
             visualSvg: svgFractionBar(num, den),
             video: skill.video
           };
         }
 
         if (level === 3) {
-          // Equivalent fraction or word problem
           const pairs = [
-            { a: '1/2', b: '2/4', n: 2, d: 4 },
-            { a: '1/2', b: '3/6', n: 3, d: 6 },
-            { a: '1/3', b: '2/6', n: 2, d: 6 },
-            { a: '2/4', b: '4/8', n: 4, d: 8 }
+            { aNum: 1, aDen: 2, b: '2/4', n: 2, d: 4 },
+            { aNum: 1, aDen: 2, b: '3/6', n: 3, d: 6 },
+            { aNum: 1, aDen: 3, b: '2/6', n: 2, d: 6 },
+            { aNum: 2, aDen: 4, b: '4/8', n: 4, d: 8 }
           ];
           const p = pick(pairs);
           return {
             skillId: skill.id,
             type: 'mcq',
             isDirect: false,
-            prompt: `سؤال غير مباشر: أي كسر من الكسور التالية <strong>يكافئ (يساوي)</strong> الكسر <span class="math-ltr text-orange-600">${p.a}</span>؟`,
+            prompt: `سؤال غير مباشر: أي كسر من الكسور التالية <strong>يكافئ (يساوي)</strong> الكسر <span class="text-orange-600">${fracHtml(p.aNum, p.aDen)}</span>؟`,
             stimulusHtml: svgFractionBar(p.n, p.d),
             options: shuffle([p.b, '1/5', '3/5', '5/6']),
             answer: p.b,
-            explanation: `الكسر ${p.b} يمثل نفس الجزء من الكل مثل ${p.a} (بضرب البسط والمقام في نفس العدد).`,
+            explanation: `الكسر المكافئ يمثل نفس الجزء من الكل (عند ضرب البسط والمقام في نفس العدد).`,
             visualSvg: svgFractionBar(p.n, p.d),
             video: skill.video
           };
@@ -1488,7 +1541,7 @@
           stimulusHtml: svgFractionBar(num, den),
           options: Array.from(new Set(opts)).length === 4 ? opts : shuffle([fracStr, `1/${den + 2}`, `${den - 1}/${den + 1}`, `2/${den + 3}`]),
           answer: fracStr,
-          explanation: `نضع عدد الأجزاء الملونة (${num}) في الأعلى (البسط)، والعدد الكلي للأجزاء (${den}) في الأسفل (المقام) = ${fracStr}.`,
+          explanation: `نضع عدد الأجزاء الملونة (${toAr(num)}) في الأعلى (البسط)، والعدد الكلي للأجزاء (${toAr(den)}) في الأسفل (المقام).`,
           visualSvg: svgFractionBar(num, den),
           video: skill.video
         };
@@ -1498,8 +1551,8 @@
       // 7. RENDERING VIEWS
       // ============================================================
       function updateHeader() {
-        document.getElementById('hdrPoints').textContent = state.points;
-        document.getElementById('hdrStreak').textContent = state.streak;
+        document.getElementById('hdrPoints').textContent = toAr(state.points);
+        document.getElementById('hdrStreak').textContent = toAr(state.streak);
         document.getElementById('btnSoundToggle').textContent = state.soundOn ? '🔊' : '🔇';
       }
 
@@ -1516,7 +1569,6 @@
       function renderHome() {
         updateHeader();
 
-        // Timer mode buttons
         document.querySelectorAll('.timer-mode-btn').forEach(btn => {
           const val = Number(btn.dataset.timer);
           const active = val === state.timerSec;
@@ -1526,18 +1578,16 @@
               : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100');
         });
 
-        // Overall mastery
         const masteredCount = SKILLS.filter(s => state.skills[s.id].mastered).length;
         const avgMastery = Math.round(SKILLS.reduce((acc, s) => acc + state.skills[s.id].mastery, 0) / SKILLS.length);
-        document.getElementById('overallMasteryLabel').textContent = `${masteredCount} من ${SKILLS.length} مهارات متقنة (${avgMastery}%)`;
+        document.getElementById('overallMasteryLabel').textContent = `${toAr(masteredCount)} من ${toAr(SKILLS.length)} مهارات متقنة (${toAr(avgMastery)}٪)`;
         document.getElementById('overallMasteryBar').style.width = `${avgMastery}%`;
 
-        // Skills Grid
         const grid = document.getElementById('skillsGrid');
         grid.innerHTML = '';
         SKILLS.forEach((skill, idx) => {
           const st = state.skills[skill.id];
-          const avgT = st.solved > 0 ? `${(st.totalTimeSec / st.solved).toFixed(1)} ث` : '—';
+          const avgT = st.solved > 0 ? `${toAr((st.totalTimeSec / st.solved).toFixed(1))} ث` : '—';
           const card = document.createElement('div');
           card.className = 'glass-card rounded-3xl overflow-hidden shadow-xl border-2 border-white/80 flex flex-col justify-between transition hover:-translate-y-1';
           card.innerHTML = `
@@ -1546,7 +1596,7 @@
                 <span class="text-3xl">${skill.icon}</span>
                 ${st.mastered
                   ? '<span class="bg-amber-300 text-purple-950 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow">👑 متقنة</span>'
-                  : `<span class="bg-white/20 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">مهارة ${idx + 1}</span>`
+                  : `<span class="bg-white/20 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">مهارة ${toAr(idx + 1)}</span>`
                 }
               </div>
               <h3 class="text-base font-black mt-2 leading-snug">${skill.title}</h3>
@@ -1555,14 +1605,14 @@
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
               <div class="space-y-2">
                 <div class="flex justify-between text-xs font-extrabold text-slate-700">
-                  <span>الإتقان (${Math.min(st.correct, MASTERY_TARGET_CORRECT)} / ${MASTERY_TARGET_CORRECT} صحيح)</span>
-                  <span class="math-ltr text-purple-800">${st.mastery}%</span>
+                  <span>الإتقان (${toAr(Math.min(st.correct, MASTERY_TARGET_CORRECT))} / ${toAr(MASTERY_TARGET_CORRECT)} صحيح)</span>
+                  <span class="text-purple-800">${toAr(st.mastery)}٪</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
                   <div class="h-full ${st.mastered ? 'bg-emerald-500' : 'bg-purple-600'} rounded-full transition-all duration-500" style="width: ${st.mastery}%"></div>
                 </div>
                 <div class="flex items-center justify-between text-[11px] text-slate-500 font-bold pt-1">
-                  <span>تمارين: <strong class="text-slate-800 math-ltr">${st.solved}</strong></span>
+                  <span>تمارين: <strong class="text-slate-800">${toAr(st.solved)}</strong></span>
                   <span>متوسط الزمن: <strong class="text-slate-800">${avgT}</strong></span>
                 </div>
               </div>
@@ -1612,7 +1662,7 @@
           }
           if (timeLeft <= 0) {
             stopTimer();
-            handleAnswer(null, true); // Timed out
+            handleAnswer(null, true);
           }
         }, 1000);
       }
@@ -1623,7 +1673,7 @@
         const barEl = document.getElementById('arenaTimerBar');
         const pillEl = document.getElementById('arenaTimerPill');
 
-        textEl.textContent = Math.max(0, timeLeft);
+        textEl.textContent = toAr(Math.max(0, timeLeft));
         barEl.style.width = `${pct}%`;
 
         if (timeLeft <= 5) {
@@ -1650,12 +1700,11 @@
         const st = state.skills[activeSkillId];
         currentQuestion = generateQuestion(activeSkillId, st.level);
 
-        // Update HUD
         document.getElementById('arenaSkillIcon').textContent = skill.icon;
         document.getElementById('arenaSkillTitle').textContent = skill.title;
         document.getElementById('arenaSkillSub').textContent = skill.subtitle;
-        document.getElementById('arenaMasteryLabel').textContent = `🎯 إتقان المهارة (${Math.min(st.correct, MASTERY_TARGET_CORRECT)} / ${MASTERY_TARGET_CORRECT} صحيح)`;
-        document.getElementById('arenaMasteryPct').textContent = `${st.mastery}%`;
+        document.getElementById('arenaMasteryLabel').textContent = `🎯 إتقان المهارة (${toAr(Math.min(st.correct, MASTERY_TARGET_CORRECT))} / ${toAr(MASTERY_TARGET_CORRECT)} صحيح)`;
+        document.getElementById('arenaMasteryPct').textContent = `${toAr(st.mastery)}٪`;
         document.getElementById('arenaMasteryBar').style.width = `${st.mastery}%`;
 
         const lvMeta = LEVEL_META[st.level];
@@ -1663,7 +1712,6 @@
         lvBadge.textContent = lvMeta.label;
         lvBadge.className = `px-3 py-1 rounded-full text-xs font-black border ${lvMeta.badgeClass}`;
 
-        // Meta pills
         const typeNames = {
           mcq: '▲ اختيارات كاهوت',
           tf: '✓✗ صح وخطأ',
@@ -1671,7 +1719,7 @@
         };
         document.getElementById('qTypePill').textContent = typeNames[currentQuestion.type];
         document.getElementById('qDirectPill').textContent = currentQuestion.isDirect ? '🎯 سؤال مباشر' : '💡 سؤال غير مباشر / مسألة';
-        document.getElementById('qCounterPill').textContent = `تمرين رقم ${st.solved + 1}`;
+        document.getElementById('qCounterPill').textContent = `تمرين رقم ${toAr(st.solved + 1)}`;
 
         const adaptEl = document.getElementById('qAdaptiveNote');
         if (lastAdaptiveDir === 'up') {
@@ -1686,11 +1734,9 @@
           adaptEl.classList.add('hidden');
         }
 
-        // Prompt & Stimulus
         document.getElementById('qPrompt').innerHTML = currentQuestion.prompt;
         document.getElementById('qVisualStimulus').innerHTML = currentQuestion.stimulusHtml || '';
 
-        // Hide feedback, show question
         const fb = document.getElementById('feedbackPanel');
         fb.classList.add('hidden');
         fb.innerHTML = '';
@@ -1718,7 +1764,7 @@
             btn.className = `kahoot-btn ${styles[i % 4].cls} rounded-2xl p-4 sm:p-5 text-xl sm:text-2xl font-black shadow-lg flex items-center justify-between gap-3`;
             btn.innerHTML = `
               <span class="w-9 h-9 rounded-xl bg-black/20 flex items-center justify-center text-lg shrink-0">${styles[i % 4].sym}</span>
-              <span class="flex-1 text-center math-ltr">${opt}</span>
+              <span class="flex-1 text-center">${formatOptionDisplay(opt)}</span>
               <span class="w-9 shrink-0"></span>
             `;
             btn.addEventListener('click', () => handleAnswer(opt, false));
@@ -1744,18 +1790,15 @@
           const wrapper = document.createElement('div');
           wrapper.className = 'space-y-4';
 
-          // Target Slots (LTR order so numbers/equations assemble naturally left-to-right)
           const slotsRow = document.createElement('div');
           slotsRow.id = 'composeSlotsRow';
           slotsRow.className = 'flex flex-wrap items-center justify-center gap-2 p-4 rounded-2xl bg-purple-50 border-2 border-purple-200';
-          slotsRow.dir = 'ltr';
+          slotsRow.dir = currentQuestion.composeDir || 'rtl';
 
-          // Tile Pool
           const poolRow = document.createElement('div');
           poolRow.id = 'composePoolRow';
           poolRow.className = 'flex flex-wrap items-center justify-center gap-2.5';
 
-          // Action buttons
           const actionsRow = document.createElement('div');
           actionsRow.className = 'flex flex-wrap items-center justify-center gap-3 pt-1';
           actionsRow.innerHTML = `
@@ -1798,15 +1841,15 @@
         slotsRow.innerHTML = '';
         for (let i = 0; i < currentQuestion.slotsCount; i++) {
           const hasVal = i < composeSelection.length;
-          const val = hasVal ? currentQuestion.pool[composeSelection[i]] : '؟';
+          const val = hasVal ? toAr(currentQuestion.pool[composeSelection[i]]) : '؟';
           const lbl = currentQuestion.slotLabels ? currentQuestion.slotLabels[i] : '';
 
           const box = document.createElement('button');
           box.type = 'button';
           box.className = `compose-slot ${hasVal ? 'filled text-purple-900' : 'text-purple-400'} rounded-2xl px-4 py-2 flex flex-col items-center justify-center font-black text-2xl`;
           box.innerHTML = `
-            ${lbl ? `<span class="text-[10px] font-bold text-purple-600 mb-0.5">${lbl}</span>` : ''}
-            <span class="math-ltr">${val}</span>
+            ${lbl ? `<span class="text-[11px] font-bold text-purple-600 mb-0.5">${lbl}</span>` : ''}
+            <span>${val}</span>
           `;
           if (hasVal && !isAnswered) {
             box.addEventListener('click', () => {
@@ -1817,11 +1860,16 @@
           }
           slotsRow.appendChild(box);
 
-          if (i < currentQuestion.slotsCount - 1 && currentQuestion.slotSeparator) {
-            const sep = document.createElement('span');
-            sep.className = 'text-xl font-black text-purple-500 px-1';
-            sep.textContent = currentQuestion.slotSeparator;
-            slotsRow.appendChild(sep);
+          if (i < currentQuestion.slotsCount - 1) {
+            const sepText = currentQuestion.slotSeparators
+              ? currentQuestion.slotSeparators[i]
+              : currentQuestion.slotSeparator;
+            if (sepText) {
+              const sep = document.createElement('span');
+              sep.className = 'text-xl font-black text-purple-600 px-1';
+              sep.textContent = sepText;
+              slotsRow.appendChild(sep);
+            }
           }
         }
 
@@ -1832,8 +1880,8 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.disabled = used || isAnswered;
-          btn.className = `kahoot-btn ${tileColors[idx % tileColors.length]} min-w-[66px] px-4 py-3 rounded-2xl text-xl font-black shadow math-ltr ${used ? 'opacity-25 scale-95 cursor-not-allowed' : ''}`;
-          btn.textContent = item;
+          btn.className = `kahoot-btn ${tileColors[idx % tileColors.length]} min-w-[66px] px-4 py-3 rounded-2xl text-xl font-black shadow ${used ? 'opacity-25 scale-95 cursor-not-allowed' : ''}`;
+          btn.textContent = toAr(item);
           btn.addEventListener('click', () => {
             if (isAnswered || used || composeSelection.length >= currentQuestion.slotsCount) return;
             playTapSound();
@@ -1857,7 +1905,6 @@
         isAnswered = true;
         stopTimer();
 
-        // Disable all buttons in answerArea
         document.querySelectorAll('#answerArea button').forEach(b => { b.disabled = true; });
 
         const elapsedSec = Math.min(state.timerSec, Math.max(1, (Date.now() - questionStartTime) / 1000));
@@ -1889,7 +1936,6 @@
           const earnedPoints = 100 + speedBonus + streakBonus;
           state.points += earnedPoints;
 
-          // Mastery calculation: 30 varied correct exercises per skill
           const prevMastered = st.mastered;
           if (st.level === 3) st.level3Correct += 1;
           st.mastery = Math.min(100, Math.round((st.correct / MASTERY_TARGET_CORRECT) * 100));
@@ -1897,7 +1943,6 @@
             st.mastered = true;
           }
 
-          // Adaptive difficulty UP
           const prevLevel = st.level;
           if (st.level < 3) {
             st.level += 1;
@@ -1908,8 +1953,8 @@
 
           saveState();
           updateHeader();
-          document.getElementById('arenaMasteryLabel').textContent = `🎯 إتقان المهارة (${Math.min(st.correct, MASTERY_TARGET_CORRECT)} / ${MASTERY_TARGET_CORRECT} صحيح)`;
-          document.getElementById('arenaMasteryPct').textContent = `${st.mastery}%`;
+          document.getElementById('arenaMasteryLabel').textContent = `🎯 إتقان المهارة (${toAr(Math.min(st.correct, MASTERY_TARGET_CORRECT))} / ${toAr(MASTERY_TARGET_CORRECT)} صحيح)`;
+          document.getElementById('arenaMasteryPct').textContent = `${toAr(st.mastery)}٪`;
           document.getElementById('arenaMasteryBar').style.width = `${st.mastery}%`;
 
           const justMastered = !prevMastered && st.mastered;
@@ -1938,7 +1983,7 @@
                 <div>
                   <h4 class="text-xl sm:text-2xl font-black text-emerald-900">${justMastered ? 'مبارك يا سحاب! أتقنتِ هذه المهارة بالكامل! 👑' : praise}</h4>
                   <p class="text-sm text-emerald-800 font-bold mt-0.5">
-                    +${earnedPoints} نقطة (منها +${speedBonus} لسرعة الحل في ${elapsedSec.toFixed(1)} ثانية)
+                    +${toAr(earnedPoints)} نقطة (منها +${toAr(speedBonus)} لسرعة الحل في ${toAr(elapsedSec.toFixed(1))} ثانية)
                     ${prevLevel < st.level ? ` • <span class="text-purple-800">⬆️ سيتم رفع مستوى السؤال التالي!</span>` : ''}
                   </p>
                 </div>
@@ -1965,7 +2010,6 @@
             });
           }
         } else {
-          // WRONG OR TIMED OUT -> Visual Picture + Video Explanation + Easier Next Question
           state.streak = 0;
           if (st.level > 1) {
             st.level -= 1;
@@ -1979,7 +2023,7 @@
 
           const correctDisplay = currentQuestion.type === 'compose'
             ? currentQuestion.answerDisplay
-            : currentQuestion.answer;
+            : formatOptionDisplay(currentQuestion.answer);
           const vid = currentQuestion.video;
 
           fb.className = 'glass-card rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-amber-400 bg-amber-50/95 animate-pop space-y-4';
@@ -1993,25 +2037,22 @@
                   ${timedOut ? 'انتهى الوقت يا سحاب! لا بأس، لنتدرب معاً لنصبح أسرع ⏱️' : 'قريبة جداً يا سحاب! كل خطأ يعلمنا خطوة جديدة 🌟'}
                 </h4>
                 <p class="text-sm sm:text-base text-slate-800 font-bold mt-1">
-                  الإجابة الصحيحة هي: <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 math-ltr font-black">${correctDisplay}</span>
+                  الإجابة الصحيحة هي: <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-black">${correctDisplay}</span>
                 </p>
                 <p class="text-sm text-slate-700 font-medium mt-1 leading-relaxed">${currentQuestion.explanation}</p>
               </div>
             </div>
 
-            <!-- Visual + Video Remediation Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-              <!-- Picture Explanation -->
               <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 shadow-sm space-y-2">
                 <div class="text-xs sm:text-sm font-black text-purple-900">🖼️ الشرح بالصورة والخطوات:</div>
                 <div class="py-1">${currentQuestion.visualSvg || '<p class="text-xs text-slate-500 text-center">راجعي الخطوات المكتوبة أعلاه</p>'}</div>
               </div>
 
-              <!-- Video Explanation -->
               <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 shadow-sm space-y-2 flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs sm:text-sm font-black text-purple-900">🎬 شرح بالفيديو (منهج ثالث):</span>
-                  <span class="text-[11px] font-bold text-slate-500 math-ltr">${vid.duration}</span>
+                  <span class="text-[11px] font-bold text-slate-500 time-ltr">${vid.duration}</span>
                 </div>
                 <div class="relative w-full overflow-hidden rounded-xl bg-slate-900" style="padding-top: 56.25%;">
                   <iframe
@@ -2034,7 +2075,7 @@
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-amber-200">
               <span class="text-xs sm:text-sm font-extrabold text-amber-900">
-                ⬇️ تم تجهيز سؤال مشابه بمستوى أسهل لتتأكدي من فهمك يا بطلة!
+                ⬇️ تم تجهيز سؤال مشابه بمستوى أسهل لتتأكدي من فهمكِ يا بطلة!
               </span>
               <button id="btnRetryEasier" type="button" class="kahoot-btn k-purple px-6 py-3 rounded-2xl text-sm sm:text-base font-black shadow-lg w-full sm:w-auto">
                 فهمت الشرح! جربي سؤالاً أسهل 🚀
@@ -2072,21 +2113,21 @@
           if (st.mastered) masteredCount += 1;
 
           const acc = st.solved > 0 ? Math.round((st.correct / st.solved) * 100) : 0;
-          const avgT = st.solved > 0 ? `${(st.totalTimeSec / st.solved).toFixed(1)} ث` : '—';
+          const avgT = st.solved > 0 ? `${toAr((st.totalTimeSec / st.solved).toFixed(1))} ث` : '—';
 
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-purple-50/60 transition';
           tr.innerHTML = `
             <td class="p-3 font-extrabold text-slate-800">${skill.icon} ${skill.title}</td>
             <td class="p-3 text-center">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black ${st.mastered ? 'bg-emerald-100 text-emerald-800' : 'bg-purple-100 text-purple-800'} math-ltr">
-                ${st.mastered ? '👑 ' + MASTERY_TARGET_CORRECT + '/' + MASTERY_TARGET_CORRECT + ' (100%)' : st.correct + '/' + MASTERY_TARGET_CORRECT + ' (' + st.mastery + '%)'}
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black ${st.mastered ? 'bg-emerald-100 text-emerald-800' : 'bg-purple-100 text-purple-800'}">
+                ${st.mastered ? '👑 ' + toAr(MASTERY_TARGET_CORRECT) + '/' + toAr(MASTERY_TARGET_CORRECT) + ' (١٠٠٪)' : toAr(st.correct) + '/' + toAr(MASTERY_TARGET_CORRECT) + ' (' + toAr(st.mastery) + '٪)'}
               </span>
             </td>
-            <td class="p-3 text-center font-bold text-slate-700 math-ltr">${st.solved}</td>
-            <td class="p-3 text-center font-bold ${acc >= 80 ? 'text-emerald-700' : (st.solved > 0 ? 'text-amber-700' : 'text-slate-400')} math-ltr">${st.solved > 0 ? acc + '%' : '—'}</td>
+            <td class="p-3 text-center font-bold text-slate-700">${toAr(st.solved)}</td>
+            <td class="p-3 text-center font-bold ${acc >= 80 ? 'text-emerald-700' : (st.solved > 0 ? 'text-amber-700' : 'text-slate-400')}">${st.solved > 0 ? toAr(acc) + '٪' : '—'}</td>
             <td class="p-3 text-center font-bold text-slate-700">${avgT}</td>
-            <td class="p-3 text-center text-xs font-bold text-slate-600">مستوى ${st.level}</td>
+            <td class="p-3 text-center text-xs font-bold text-slate-600">مستوى ${toAr(st.level)}</td>
             <td class="p-3 text-center">
               <button type="button" data-report-practice="${skill.id}" class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">
                 تدريب
@@ -2100,10 +2141,10 @@
           btn.addEventListener('click', () => startSkill(btn.dataset.reportPractice));
         });
 
-        document.getElementById('repTotalSolved').textContent = totalSolved;
-        document.getElementById('repAccuracy').textContent = totalSolved > 0 ? `${Math.round((totalCorrect / totalSolved) * 100)}%` : '0%';
-        document.getElementById('repAvgTime').textContent = totalSolved > 0 ? `${(totalTime / totalSolved).toFixed(1)} ث` : '—';
-        document.getElementById('repMasteredCount').textContent = `${masteredCount} / ${SKILLS.length}`;
+        document.getElementById('repTotalSolved').textContent = toAr(totalSolved);
+        document.getElementById('repAccuracy').textContent = totalSolved > 0 ? `${toAr(Math.round((totalCorrect / totalSolved) * 100))}٪` : '٠٪';
+        document.getElementById('repAvgTime').textContent = totalSolved > 0 ? `${toAr((totalTime / totalSolved).toFixed(1))} ث` : '—';
+        document.getElementById('repMasteredCount').textContent = `${toAr(masteredCount)} / ${toAr(SKILLS.length)}`;
       }
 
       // ============================================================
@@ -2137,7 +2178,7 @@
           saveState();
           playTapSound();
           renderHome();
-          showToast(`تم ضبط مؤقت التحدي على ${state.timerSec} ثانية ⏱️`);
+          showToast(`تم ضبط مؤقت التحدي على ${toAr(state.timerSec)} ثانية ⏱️`);
         });
       });
 
@@ -2166,7 +2207,6 @@
         showToast('تم تصفير التقدم بنجاح — بالتوفيق يا سحاب! 🌟');
       });
 
-      // Initial render
       renderHome();
     })();
   </script>
